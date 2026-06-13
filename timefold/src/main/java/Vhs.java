@@ -1,13 +1,83 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.time.DayOfWeek;
+import java.time.Duration;
+import java.util.List;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+import ai.timefold.solver.core.api.solver.Solver;
+import ai.timefold.solver.core.api.solver.SolverFactory;
+import ai.timefold.solver.core.config.solver.SolverConfig;
+
+public class Vhs {
+
+    public static void main(String[] args) {
+        SolverFactory<VhsPlan> solverFactory = SolverFactory.create(new SolverConfig()
+                .withSolutionClass(VhsPlan.class)
+                .withEntityClasses(KursTermin.class)
+                .withConstraintProviderClass(VhsConstraint.class)
+                .withTerminationSpentLimit(Duration.ofSeconds(5)));
+
+        VhsPlan problem = erstelleDemoDaten();
+
+        Solver<VhsPlan> solver = solverFactory.buildSolver();
+        VhsPlan loesung = solver.solve(problem);
+
+        ausgeben(loesung);
+    }
+
+    private static VhsPlan erstelleDemoDaten() {
+        Kurs edv01 = new Kurs("EDV_01",123);
+        Kurs edv02 = new Kurs("EDV_02",50);
+        Kurs webdesign = new Kurs("Webdesign",84);
+        Kurs malerei = new Kurs("Malerei",105);
+        Kurs tonformen = new Kurs("Tonformen",39);
+
+        List<Lehrer> lehrerListe = List.of(
+                new Lehrer("Frau Ahorn", List.of(edv01, edv02)),
+                new Lehrer("Herr Eiche", List.of(edv02, webdesign)),
+                new Lehrer("Frau Birke", List.of(webdesign, malerei)),
+                new Lehrer("Herr Kiefer", List.of(malerei, tonformen))
+        );
+
+        List<Raum> raumListe = List.of(
+                new Raum("Raum01",10),
+                new Raum("Raum02",12),
+                new Raum("Raum03",8),
+                new Raum("Raum04",5)
+        );
+
+        List<Zeitslot> zeitslotListe = List.of(
+                new Zeitslot(DayOfWeek.MONDAY, "Vormittag"),
+                new Zeitslot(DayOfWeek.MONDAY, "Nachmittag"),
+                new Zeitslot(DayOfWeek.TUESDAY, "Vormittag"),
+                new Zeitslot(DayOfWeek.TUESDAY, "Nachmittag"),
+                new Zeitslot(DayOfWeek.WEDNESDAY, "Vormittag"),
+                new Zeitslot(DayOfWeek.WEDNESDAY, "Nachmittag"),
+                new Zeitslot(DayOfWeek.THURSDAY, "Vormittag"),
+                new Zeitslot(DayOfWeek.THURSDAY, "Nachmittag"),
+                new Zeitslot(DayOfWeek.FRIDAY, "Vormittag"),
+                new Zeitslot(DayOfWeek.FRIDAY, "Nachmittag")
+        );
+
+        List<KursTermin> kursTerminListe = List.of(
+                new KursTermin(1L, edv01),
+                new KursTermin(2L, edv02),
+                new KursTermin(3L, webdesign),
+                new KursTermin(4L, malerei),
+                new KursTermin(5L, tonformen)
+        );
+
+        return new VhsPlan(lehrerListe, raumListe, zeitslotListe, kursTerminListe);
+    }
+
+    private static void ausgeben(VhsPlan plan) {
+        System.out.println("Score: " + plan.getScore());
+        System.out.println();
+
+        for (KursTermin k : plan.getKursTerminListe()) {
+            System.out.println(k.getKurs()
+                    + " | Nachfrage: " +k.getKurs().getNachfrage() + "Interessierten"
+                    + " | " + k.getLehrer()
+                    + " | " + k.getZeitslot()
+                    + " | " + k.getRaum());
+        }
     }
 }

@@ -1,0 +1,33 @@
+Aufgabe 1C - kurze Erklaerung
+=============================
+In Teil C habe ich Teil B erweitert.
+Neu ist:
+- Es gibt jetzt truck3.
+- Jeder Truck hat einen Kilometerstand.
+- Bei jeder Fahrt wird der Kilometerstand erhoeht.
+- Der Planner minimiert total-cost.
+Die Anfangswerte sind:
+- truck1: 14725 km
+- truck2: 14690 km
+- truck3: 150 km
+Problem / Herausforderung:
+Truck3 ist fast neu und hat viel weniger Kilometer als truck1 und truck2.
+Wenn man nur die Kilometerstaende ausgleichen will, wuerde truck3 sehr oft
+benutzt werden. Wenn man nur kurze Wege optimiert, dann sind die Kilometerstaende
+fast egal.
+Meine einfache Loesung:
+Ich habe total-cost benutzt. Darin steckt einerseits die Entfernung der Fahrt.
+Andererseits hat jeder Truck kleine Zusatzkosten:
+- truck1 kostet 3 extra
+- truck2 kostet 2 extra
+- truck3 kostet 0 extra
+Dadurch bleiben kurze Wege wichtig, aber der neue LKW wird eher bevorzugt.
+Das passt dazu, dass truck3 noch sehr wenig gefahren wurde.
+Ein moeglicher Plan waere wieder:
+1. Paket laden
+2. zum richtigen Zielbezirk fahren
+3. Paket ausladen
+4. bei Bedarf zurueck zum Hauptlager fahren
+5. naechstes Paket holen
+Der Unterschied zu Teil B ist also nicht das Ziel der Pakete, sondern die
+Bewertung der Fahrten und die neuen Kilometerstaende.

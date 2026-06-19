@@ -10,7 +10,9 @@ public class VhsConstraint implements ConstraintProvider {
                 lehrerKonflikt(constraintFactory),
                 falscherLehrer(constraintFactory),
                 zuVieleKurseProTag(constraintFactory),
-                grosseRaeumeNutzen(constraintFactory)
+               // grosseRaeumeNutzen(constraintFactory)
+                maximieren(constraintFactory)
+
         };
     }
 
@@ -57,14 +59,22 @@ public class VhsConstraint implements ConstraintProvider {
                 .penalize(HardSoftScore.ONE_HARD)
                 .asConstraint("Zu viele Kurse pro Tag");
     }
-    private Constraint grosseRaeumeNutzen(ConstraintFactory factory) {
+    /*private Constraint grosseRaeumeNutzen(ConstraintFactory factory) {
         return factory.forEach(KursTermin.class)
                 // Nur Termine betrachten, bei denen schon ein Raum ausgewählt wurde.
                 .filter(k -> k.getRaum() != null)
                 // Größere Räume sind besser, weil dort mehr Teilnehmer Platz haben.
                 // Deshalb gibt es Soft-Punkte für die Kapazität des Raums.
                 .reward(HardSoftScore.ONE_SOFT, k -> k.getRaum().getKapazitaet())
-
                 .asConstraint("Grosse Raeume nutzen");
+    }*/
+    //Aufgabe 3E
+    private Constraint maximieren(ConstraintFactory factory) {
+        return factory.forEach(KursTermin.class)
+                .filter(k->k.getRaum() != null)
+                .reward(HardSoftScore.ONE_SOFT,
+                        k->Math.min(k.getKurs().getNachfrage(),k.getRaum().getKapazitaet())
+                                * k.getKurs().getGebuhr())
+                .asConstraint("Maximieren");
     }
 }

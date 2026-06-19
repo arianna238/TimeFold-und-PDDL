@@ -1,14 +1,14 @@
 public class Raum {
 
     private String name;
-    private int kapazitaet;
+    private int kapazitaet; //Aufgabe 3D
 
     public Raum() {
     }
 
     public Raum(String name, int kapazitaet) {
         this.name = name;
-        this.kapazitaet = kapazitaet;
+        this.kapazitaet = kapazitaet; //Aufgabe 3D
     }
 
     public String getName() {
@@ -16,7 +16,7 @@ public class Raum {
     }
 
     public int getKapazitaet() {
-        return kapazitaet;
+        return kapazitaet; //Aufgabe 3D
     }
 
     @Override

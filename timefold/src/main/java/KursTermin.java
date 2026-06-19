@@ -53,5 +53,4 @@ public class KursTermin {
     public String toString() {
         return kurs + "(" + id + ")";
     }
-
 }

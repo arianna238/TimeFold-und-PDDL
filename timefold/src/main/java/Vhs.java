@@ -24,11 +24,11 @@ public class Vhs {
     }
 
     private static VhsPlan erstelleDemoDaten() {
-        Kurs edv01 = new Kurs("EDV_01",123);
-        Kurs edv02 = new Kurs("EDV_02",50);
-        Kurs webdesign = new Kurs("Webdesign",84);
-        Kurs malerei = new Kurs("Malerei",105);
-        Kurs tonformen = new Kurs("Tonformen",39);
+        Kurs edv01 = new Kurs("EDV_01",123,20); //Aufgabe 3C, 3E
+        Kurs edv02 = new Kurs("EDV_02",50,30); //Aufgabe 3C, 3E
+        Kurs webdesign = new Kurs("Webdesign",84,25); //Aufgabe 3C, 3E
+        Kurs malerei = new Kurs("Malerei",105,30); //Aufgabe 3C, 3E
+        Kurs tonformen = new Kurs("Tonformen",39,50); //Aufgabe 3C, 3E
 
         List<Lehrer> lehrerListe = List.of(
                 new Lehrer("Frau Ahorn", List.of(edv01, edv02)),
@@ -38,10 +38,10 @@ public class Vhs {
         );
 
         List<Raum> raumListe = List.of(
-                new Raum("Raum01",10),
-                new Raum("Raum02",12),
-                new Raum("Raum03",8),
-                new Raum("Raum04",5)
+                new Raum("Raum01",10), //Aufgabe 3D
+                new Raum("Raum02",12), //Aufgabe 3D
+                new Raum("Raum03",8), //Aufgabe 3D
+                new Raum("Raum04",5) //Aufgabe 3D
         );
 
         List<Zeitslot> zeitslotListe = List.of(

@@ -10,7 +10,8 @@ public class VhsConstraint implements ConstraintProvider {
                 lehrerKonflikt(constraintFactory),
                 falscherLehrer(constraintFactory),
                 zuVieleKurseProTag(constraintFactory),
-               // grosseRaeumeNutzen(constraintFactory)
+               // grosseRaeumeNutzen(constraintFactory) wegen Aufgabe 3E auskommentiert,
+                //           denn es ensteht ein Konflikt
                 maximieren(constraintFactory)
 
         };
@@ -22,7 +23,7 @@ public class VhsConstraint implements ConstraintProvider {
                 .join(KursTermin.class,
                         Joiners.equal(KursTermin::getZeitslot),
                         Joiners.equal(KursTermin::getRaum),
-                        Joiners.lessThan(KursTermin::getId))
+                        Joiners.lessThan(KursTermin::getId)) //damit es sich nicht mit sich selber vergleich
                 .penalize(HardSoftScore.ONE_HARD)
                 .asConstraint("Raumkonflikt");
     }
@@ -59,7 +60,8 @@ public class VhsConstraint implements ConstraintProvider {
                 .penalize(HardSoftScore.ONE_HARD)
                 .asConstraint("Zu viele Kurse pro Tag");
     }
-    /*private Constraint grosseRaeumeNutzen(ConstraintFactory factory) {
+    /* -----------Aufgabe 3D---------------
+    private Constraint grosseRaeumeNutzen(ConstraintFactory factory) {
         return factory.forEach(KursTermin.class)
                 // Nur Termine betrachten, bei denen schon ein Raum ausgewählt wurde.
                 .filter(k -> k.getRaum() != null)
@@ -68,7 +70,7 @@ public class VhsConstraint implements ConstraintProvider {
                 .reward(HardSoftScore.ONE_SOFT, k -> k.getRaum().getKapazitaet())
                 .asConstraint("Grosse Raeume nutzen");
     }*/
-    //Aufgabe 3E
+    //--------------------Aufgabe 3E--------------------
     private Constraint maximieren(ConstraintFactory factory) {
         return factory.forEach(KursTermin.class)
                 .filter(k->k.getRaum() != null)

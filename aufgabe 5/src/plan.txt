@@ -1,0 +1,21 @@
+Feste Daten:
+- 31 Gerichte
+- 30 Tagen
+- Menüplan: Menü 1 und Menü 2
+
+Zutatenarten:
+  - Kohlenhydrate: Pasta, Kartoffeln, Reis
+  - Protein: Hähnchen, Schwein, Fisch, Tofu, Fleischersatz
+  - Gemüse: Zwiebeln, Bohnen, Spinat, Tomate, Pilze, Zucchini, Brokkoli
+  - Saucen: Sahnesauce, Tomatensauce, Pfeffersauce, Sour Cream
+
+- Eigenschaften eines Gerichts:
+  - Kohlenhydrat
+  - Protein
+  - Gemüse-Liste
+  - Sauce-Liste
+  - vegetarisch/ nicht vegetarisch
+
+   Planning Variable: Gericht
+
+ Planning Entity= TagesGericht

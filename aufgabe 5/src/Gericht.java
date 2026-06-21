@@ -53,4 +53,46 @@ public class Gericht {
     public String toString() {
         return nummer + ". " + name;
     }
+
+    //----Hilfsmethoden-------
+
+    //Aufgabe 5B
+
+    public int berechneKosten() {
+        int kosten = 0;
+
+        if (!kohlenhydrat.equals("kein")) {
+            kosten += 20;
+        }
+
+        if (!protein.equals("kein")) {
+            kosten += 100;
+        }
+
+        kosten += gemuse.size() * 50;
+        kosten += sauce.size() * 5;
+
+        return kosten;
+    }
+
+    //Aufgabe 5C
+
+    public int berechneEinnahmen() {
+        int kosten = berechneKosten();
+
+        if (beliebtheit.equals("unbeliebt")) {
+            return (int) (kosten * 1.5);
+        }
+        if (beliebtheit.equals("neutral")) {
+            return (int) (kosten * 2.2);
+        }
+        if (beliebtheit.equals("beliebt")) {
+            return (int) (kosten * 2.5);
+        }
+        if (beliebtheit.equals("begehrt")) {
+            return kosten * 3;
+        }
+
+        return kosten;
+    }
 }

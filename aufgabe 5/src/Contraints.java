@@ -10,7 +10,8 @@ public class Contraints implements ConstraintProvider {
                 vegetarischesGericht(constraintFactory),
                 nichtanlicheZutaten(constraintFactory),
                 gleicheHauptkomponentenHintereinander(constraintFactory),
-                kostenMinimieren(constraintFactory)
+                kostenMinimieren(constraintFactory),
+                maximieren(constraintFactory)
         };
     }
 
@@ -57,18 +58,24 @@ public class Contraints implements ConstraintProvider {
                 && gleicheHaupkomponenten(a.getGericht(), b.getGericht()))
                 .penalize(HardSoftScore.ONE_HARD).asConstraint("Keine änliche Hauptkomponenten hinterienander");
     }
+
+    // Aufgabe 5B
+
     private Constraint kostenMinimieren(ConstraintFactory factory) {
         return factory.forEach(TagesGericht.class)
-                .filter(t -> t.getGericht() != null)
+                .filter(g -> g.getGericht() != null)
                 .penalize(HardSoftScore.ONE_SOFT,
-                        t -> berechneKosten(t.getGericht()))
+                        g -> g.getGericht().berechneKosten())
                 .asConstraint("Kosten minimieren");
     }
-    private Constraint einnahmenMaximieren(ConstraintFactory factory) {
+
+    //Aufgabe 5C
+
+    private Constraint maximieren(ConstraintFactory factory) {
         return factory.forEach(TagesGericht.class)
-                .filter(t -> t.getGericht() != null)
+                .filter(g -> g.getGericht() != null)
                 .reward(HardSoftScore.ONE_SOFT,
-                        t -> berechneEinnahmen(t.getGericht()))
+                        g -> g.getGericht().berechneEinnahmen())
                 .asConstraint("Einnahmen maximieren");
     }
 
@@ -98,42 +105,6 @@ public class Contraints implements ConstraintProvider {
             return true;
         }
         return false;
-    }
-
-    private int berechneKosten(Gericht gericht) {
-        int kosten = 0;
-        // Kohlenhydrat kostet 20 Cent, wenn eins vorhanden ist
-        if (!gericht.getKohlenhydrat().equals("kein")) {
-            kosten += 20;
-        }
-        // Protein kostet 100 Cent, wenn eins vorhanden ist
-        if (!gericht.getProtein().equals("kein")) {
-            kosten += 100;
-        }
-        // Jedes Gemüse kostet 50 Cent
-        kosten += gericht.getGemuse().size() * 50;
-        // Jede Sauce kostet 5 Cent
-        kosten += gericht.getSauce().size() * 5;
-        return kosten;
-    }
-
-    private int berechneEinnahmen(Gericht gericht) {
-        int kosten = berechneKosten(gericht);
-
-        if (gericht.getBeliebtheit().equals("unbeliebt")) {
-            return (int) (kosten * 1.5);
-        }
-        if (gericht.getBeliebtheit().equals("neutral")) {
-            return (int) (kosten * 2.2);
-        }
-        if (gericht.getBeliebtheit().equals("beliebt")) {
-            return (int) (kosten * 2.5);
-        }
-        if (gericht.getBeliebtheit().equals("begehrt")) {
-            return kosten * 3;
-        }
-
-        return kosten;
     }
 
 }

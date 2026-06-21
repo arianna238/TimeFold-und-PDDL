@@ -39,4 +39,7 @@ public class MensaPlan {
     public HardSoftScore getScore() {
         return score;
     }
+    public void setScore(HardSoftScore score) {
+        this.score = score;
+    }
 }

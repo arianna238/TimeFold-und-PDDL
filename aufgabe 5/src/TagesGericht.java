@@ -6,7 +6,7 @@ import ai.timefold.solver.core.api.domain.variable.PlanningVariable;
 public class TagesGericht {
     @PlanningId
     private int id;
-    private String tag;
+    private int tag;
     private String menu;
 
     @PlanningVariable
@@ -14,15 +14,16 @@ public class TagesGericht {
 
     public TagesGericht(){}
 
-    public TagesGericht(int id, String tag, String menu, String gericht) {
+    public TagesGericht(int id, int tag, String menu) {
         this.id = id;
         this.tag = tag;
         this.menu = menu;
+
     }
     public int getId() {
         return id;
     }
-    public String getTag() {
+    public int getTag() {
         return tag;
     }
     public String getMenu() {
@@ -34,6 +35,7 @@ public class TagesGericht {
     public void setGericht(Gericht gericht) {
         this.gericht = gericht;
     }
+
     @Override
     public String toString() {
         return "Tag " + tag + " " + menu + ": " + gericht;

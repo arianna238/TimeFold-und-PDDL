@@ -15,46 +15,46 @@ public class Vhs {
                 .withConstraintProviderClass(VhsConstraint.class)
                 .withTerminationSpentLimit(Duration.ofSeconds(5)));
 
-        VhsPlan problem = erstelleDemoDaten();
+        VhsPlan problem = generateDemoData();
 
         Solver<VhsPlan> solver = solverFactory.buildSolver();
-        VhsPlan loesung = solver.solve(problem);
+        VhsPlan solution = solver.solve(problem);
 
-        ausgeben(loesung);
+        printTimetable(solution);
     }
 
-    private static VhsPlan erstelleDemoDaten() {
+    private static VhsPlan generateDemoData() {
         Kurs edv01 = new Kurs("EDV_01",123,20); //Aufgabe 3C, 3E
         Kurs edv02 = new Kurs("EDV_02",50,30); //Aufgabe 3C, 3E
         Kurs webdesign = new Kurs("Webdesign",84,25); //Aufgabe 3C, 3E
-        Kurs malerei = new Kurs("Malerei",105,30); //Aufgabe 3C, 3E
-        Kurs tonformen = new Kurs("Tonformen",39,50); //Aufgabe 3C, 3E
+        Kurs malerei = new Kurs("Painting",105,30); //Aufgabe 3C, 3E
+        Kurs tonformen = new Kurs("Sound Forms",39,50); //Aufgabe 3C, 3E
 
         List<Lehrer> lehrerListe = List.of(
-                new Lehrer("Frau Ahorn", List.of(edv01, edv02)),
-                new Lehrer("Herr Eiche", List.of(edv02, webdesign)),
-                new Lehrer("Frau Birke", List.of(webdesign, malerei)),
-                new Lehrer("Herr Kiefer", List.of(malerei, tonformen))
+                new Lehrer("Ms Ahorn", List.of(edv01, edv02)),
+                new Lehrer("Mr Eiche", List.of(edv02, webdesign)),
+                new Lehrer("Ms Birke", List.of(webdesign, malerei)),
+                new Lehrer("Mr Kiefer", List.of(malerei, tonformen))
         );
 
         List<Raum> raumListe = List.of(
-                new Raum("Raum01",10), //Aufgabe 3D
-                new Raum("Raum02",12), //Aufgabe 3D
-                new Raum("Raum03",8), //Aufgabe 3D
-                new Raum("Raum04",5) //Aufgabe 3D
+                new Raum("Room01",10), //Aufgabe 3D
+                new Raum("Room02",12), //Aufgabe 3D
+                new Raum("Room03",8), //Aufgabe 3D
+                new Raum("Room04",5) //Aufgabe 3D
         );
 
         List<Zeitslot> zeitslotListe = List.of(
-                new Zeitslot(DayOfWeek.MONDAY, "Vormittag"),
-                new Zeitslot(DayOfWeek.MONDAY, "Nachmittag"),
-                new Zeitslot(DayOfWeek.TUESDAY, "Vormittag"),
-                new Zeitslot(DayOfWeek.TUESDAY, "Nachmittag"),
-                new Zeitslot(DayOfWeek.WEDNESDAY, "Vormittag"),
-                new Zeitslot(DayOfWeek.WEDNESDAY, "Nachmittag"),
-                new Zeitslot(DayOfWeek.THURSDAY, "Vormittag"),
-                new Zeitslot(DayOfWeek.THURSDAY, "Nachmittag"),
-                new Zeitslot(DayOfWeek.FRIDAY, "Vormittag"),
-                new Zeitslot(DayOfWeek.FRIDAY, "Nachmittag")
+                new Zeitslot(DayOfWeek.MONDAY, "morning"),
+                new Zeitslot(DayOfWeek.MONDAY, "afternoon"),
+                new Zeitslot(DayOfWeek.TUESDAY, "morning"),
+                new Zeitslot(DayOfWeek.TUESDAY, "afternoon"),
+                new Zeitslot(DayOfWeek.WEDNESDAY, "morning"),
+                new Zeitslot(DayOfWeek.WEDNESDAY, "afternoon"),
+                new Zeitslot(DayOfWeek.THURSDAY, "morning"),
+                new Zeitslot(DayOfWeek.THURSDAY, "afternoon"),
+                new Zeitslot(DayOfWeek.FRIDAY, "morning"),
+                new Zeitslot(DayOfWeek.FRIDAY, "afternoon")
         );
 
         List<KursTermin> kursTerminListe = List.of(
@@ -68,13 +68,13 @@ public class Vhs {
         return new VhsPlan(lehrerListe, raumListe, zeitslotListe, kursTerminListe);
     }
 
-    private static void ausgeben(VhsPlan plan) {
+    private static void printTimetable(VhsPlan plan) {
         System.out.println("Score: " + plan.getScore());
         System.out.println();
 
         for (KursTermin k : plan.getKursTerminListe()) {
             System.out.println(k.getKurs()
-                    + " | Nachfrage: " +k.getKurs().getNachfrage() + "Interessierten"
+                    + " | Demand: " +k.getKurs().getNachfrage() + " interested"
                     + " | " + k.getLehrer()
                     + " | " + k.getZeitslot()
                     + " | " + k.getRaum());

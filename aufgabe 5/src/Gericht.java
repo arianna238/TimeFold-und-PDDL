@@ -9,11 +9,12 @@ public class Gericht {
     private List<String> gemuse;
     private List<String> sauce;
     private boolean vegetarisch;
+    private String beliebtheit;
 
     public Gericht(){}
 
     public Gericht(int nummer,String name, String kohlenhydrat,String protein,List<String> gemuse,List<String> sauce,
-                   boolean vegetarisch){
+                   boolean vegetarisch,String beliebtheit){
         this.nummer=nummer;
         this.name=name;
         this.kohlenhydrat=kohlenhydrat;
@@ -21,6 +22,7 @@ public class Gericht {
         this.gemuse=gemuse;
         this.sauce=sauce;
         this.vegetarisch=vegetarisch;
+        this.beliebtheit = beliebtheit;
     }
 
     public int getNummer() {
@@ -43,6 +45,9 @@ public class Gericht {
     }
     public boolean getVegetarisch() {
         return vegetarisch;
+    }
+    public String getBeliebtheit(){
+        return beliebtheit;
     }
     @Override
     public String toString() {

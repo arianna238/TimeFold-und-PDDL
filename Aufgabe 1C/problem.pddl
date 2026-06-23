@@ -1,5 +1,5 @@
 ; Aufgabe 1C - Problem
-; Neu: truck3 kommt dazu und alle Trucks haben Kilometerstände.
+; Neu: truck3 kommt dazu und alle Trucks haben Kilometerstaende.
 (define (problem sunshine-problem-c)
   (:domain sunshine-logistics-c)
   (:objects
@@ -52,11 +52,11 @@
     (driver-at berger warehouse1)
     (driver-at schmitz warehouse1)
     (driver-at fischer warehouse1)
-    ; Fischer hat keinen LKW-Führerschein.
+    ; Fischer hat keinen LKW-Fuehrerschein.
     (has-license meyer)
     (has-license berger)
     (has-license schmitz)
-    ; Wege vom Hauptlager zu den anderen Lagern und zurück.
+    ; Wege vom Hauptlager zu den anderen Lagern und zurueck.
     (road warehouse1 warehouse2)
     (road warehouse2 warehouse1)
     (road warehouse1 warehouse3)
@@ -75,7 +75,7 @@
     (= (distance warehouse4 warehouse1) 12)
     (= (distance warehouse1 warehouse5) 12)
     (= (distance warehouse5 warehouse1) 12)
-    ; Kilometerstände aus der Aufgabenstellung.
+    ; Kilometerstaende aus der Aufgabenstellung.
     (= (mileage truck1) 14725)
     (= (mileage truck2) 14690)
     (= (mileage truck3) 150)

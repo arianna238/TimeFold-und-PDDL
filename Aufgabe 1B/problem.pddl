@@ -50,11 +50,11 @@
     (driver-at berger warehouse1)
     (driver-at schmitz warehouse1)
     (driver-at fischer warehouse1)
-    ; Fischer hat keinen LKW-Führerschein.
+    ; Fischer hat keinen LKW-Fuehrerschein.
     (has-license meyer)
     (has-license berger)
     (has-license schmitz)
-    ; Wege vom Hauptlager zu den anderen Lagern und zurück.
+    ; Wege vom Hauptlager zu den anderen Lagern und zurueck.
     (road warehouse1 warehouse2)
     (road warehouse2 warehouse1)
     (road warehouse1 warehouse3)

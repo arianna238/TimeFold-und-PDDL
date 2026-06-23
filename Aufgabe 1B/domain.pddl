@@ -1,6 +1,6 @@
 ; Aufgabe 1B - Domain
 ; Hier geht es nicht mehr nur um feste Lagerziele.
-; Die Auftraege haben jetzt Start- und Zielbezirke.
+; Die Aufträge haben jetzt Start- und Zielbezirke.
 (define (domain sunshine-logistics-b)
   (:requirements :strips :typing)
   (:types
@@ -66,7 +66,7 @@
     )
   )
   ; Paket ausladen.
-  ; Es zaehlt als geliefert, wenn das Lager im Zielbezirk liegt.
+  ; Es zählt als geliefert, wenn das Lager im Zielbezirk liegt.
   (:action unload
     :parameters (?p - parcel ?t - truck ?w - warehouse ?target - district)
     :precondition (and

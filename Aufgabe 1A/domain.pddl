@@ -14,7 +14,7 @@
     ; Paket liegt im LKW
     (parcel-in ?p - parcel ?t - truck)
     ; LKW ist leer
-    ; Das verhindert, dass ein LKW alle Pakete auf einmal laedt.
+    ; Das verhindert, dass ein LKW alle Pakete auf einmal lädt.
     (truck-empty ?t - truck)
     ; Verbindung zwischen zwei Orten
     (road ?from - location ?to - location)
@@ -24,7 +24,7 @@
     (has-license ?d - driver)
   )
   ; LKW fahren.
-  ; Fahrer und LKW muessen am selben Ort sein.
+  ; Fahrer und LKW müssen am selben Ort sein.
   (:action drive
     :parameters (?t - truck ?d - driver ?from - location ?to - location)
     :precondition (and
@@ -41,7 +41,7 @@
     )
   )
   ; Paket laden.
-  ; Der LKW muss dafuer leer sein.
+  ; Der LKW muss dafür leer sein.
   (:action load
     :parameters (?p - parcel ?t - truck ?l - location)
     :precondition (and

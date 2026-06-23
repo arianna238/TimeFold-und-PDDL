@@ -1,6 +1,6 @@
 ; Aufgabe 1C - Domain
 ; Ich nehme Teil B als Grundlage.
-; Neu sind Kilometerstaende, Entfernungen und ein dritter LKW.
+; Neu sind Kilometerstände, Entfernungen und ein dritter LKW.
 (define (domain sunshine-logistics-c)
   (:requirements :strips :typing :fluents)
   (:types
@@ -37,13 +37,13 @@
     ; Entfernung zwischen zwei Lagern
     (distance ?from - warehouse ?to - warehouse)
     ; Kleine Zusatzkosten pro Fahrt.
-    ; Alte LKWs bekommen hoehere Kosten als der neue LKW.
+    ; Alte LKWs bekommen höhere Kosten als der neue LKW.
     (truck-cost ?t - truck)
     ; Gesamtwert, den der Planner minimieren soll
     (total-cost)
   )
   ; LKW fahren.
-  ; Bei jeder Fahrt wird der Kilometerstand erhoeht.
+  ; Bei jeder Fahrt wird der Kilometerstand erhöht.
   (:action drive
     :parameters (?t - truck ?d - driver ?from - warehouse ?to - warehouse)
     :precondition (and
@@ -57,9 +57,9 @@
       (truck-at ?t ?to)
       (not (driver-at ?d ?from))
       (driver-at ?d ?to)
-      ; Kilometerstand wird um die gefahrene Strecke erhoeht.
+      ; Kilometerstand wird um die gefahrene Strecke erhöht.
       (increase (mileage ?t) (distance ?from ?to))
-      ; total-cost enthaelt Strecke und eine kleine LKW-Bewertung.
+      ; total-cost enthält Strecke und eine kleine LKW-Bewertung.
       (increase (total-cost) (distance ?from ?to))
       (increase (total-cost) (truck-cost ?t))
     )
@@ -83,7 +83,7 @@
     )
   )
   ; Paket ausladen.
-  ; Es zaehlt als geliefert, wenn das Lager im Zielbezirk liegt.
+  ; Es zählt als geliefert, wenn das Lager im Zielbezirk liegt.
   (:action unload
     :parameters (?p - parcel ?t - truck ?w - warehouse ?target - district)
     :precondition (and

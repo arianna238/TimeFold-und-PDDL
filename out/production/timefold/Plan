@@ -1,0 +1,60 @@
+Feste Daten:
+- Kurse:
+    EDV_01, EDV_02, Webdesign, Malerei, Tonformen
+- Lehrende:
+    Ahorn, Eiche, Birke, Kiefer
+- Räume:
+    Raum01, Raum02, Raum03, Raum04
+- Timeslots:
+    10 Zeitslots 5 Tage, Vormittags und Nachmittags
+- Kurse Zuordnung:
+    Wer welchen Kurs unterrichten darf
+
+Planning Variables:
+- Lehrer
+- Timeslot
+- Raum
+
+Harte Regeln:
+- Ein Lehrer darf nicht zwei Kurse gleichzeitig unterrichten.
+- Ein Raum darf nicht für zwei Kurse gleichzeitig benutzt werden.
+- Ein Lehrer darf nur Kurse unterrichten, für die er qualifiziert ist.
+- Ein Lehrer darf pro Tag höchstens zwei Kurse unterrichten.
+
+Weiche Regeln:
+- Möglichst viele sinnvolle Kurse sollen angeboten werden.
+- Später: Kurse mit hoher Nachfrage sollen bevorzugt werden.
+- Später: Einnahmen sollen maximiert werden.
+
+Planning Entity = Kurtermin
+
+Kurse:
+- EDV_01
+- EDV_02
+- Webdesign
+- Malerei
+- Tonformen
+
+Lehrende und Fächer:
+- Frau Ahorn: EDV_01, EDV_02
+- Herr Eiche: EDV_02, Webdesign
+- Frau Birke: Webdesign, Malerei
+- Herr Kiefer: Malerei, Tonformen
+
+Zeitslots:
+- Montag Vormittag
+- Montag Nachmittag
+- Dienstag Vormittag
+- Dienstag Nachmittag
+- Mittwoch Vormittag
+- Mittwoch Nachmittag
+- Donnerstag Vormittag
+- Donnerstag Nachmittag
+- Freitag Vormittag
+- Freitag Nachmittag
+
+Räume:
+- Raum01
+- Raum02
+- Raum03
+- Raum04

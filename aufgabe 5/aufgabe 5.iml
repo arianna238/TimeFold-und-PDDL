@@ -7,6 +7,5 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="library" name="Maven: ai.timefold.solver:timefold-solver-core-impl:0.8.42" level="project" />
   </component>
 </module>

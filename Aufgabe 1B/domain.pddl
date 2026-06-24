@@ -1,6 +1,5 @@
 ; Aufgabe 1B - Domain
-; Hier geht es nicht mehr nur um feste Lagerziele.
-; Die Auftraege haben jetzt Start- und Zielbezirke.
+; Die Auftraege haben Start- und Zielbezirke
 (define (domain sunshine-logistics-b)
   (:requirements :strips :typing)
   (:types
@@ -31,7 +30,7 @@
     ; Paket ist fertig geliefert
     (delivered ?p - parcel)
   )
-  ; LKW fahren.
+
   (:action drive
     :parameters (?t - truck ?d - driver ?from - warehouse ?to - warehouse)
     :precondition (and
@@ -47,8 +46,8 @@
       (driver-at ?d ?to)
     )
   )
-  ; Paket laden.
-  ; Es darf in einem Lager vom richtigen Startbezirk geladen werden.
+  ; Paket laden
+  ; Es darf in einem Lager vom richtigen Startbezirk geladen werden
   (:action load
     :parameters (?p - parcel ?t - truck ?w - warehouse ?start - district)
     :precondition (and
@@ -65,8 +64,8 @@
       (not (truck-empty ?t))
     )
   )
-  ; Paket ausladen.
-  ; Es zaehlt als geliefert, wenn das Lager im Zielbezirk liegt.
+  ; Paket ausladen
+  ; Es zaehlt als geliefert, wenn das Lager im Zielbezirk ist
   (:action unload
     :parameters (?p - parcel ?t - truck ?w - warehouse ?target - district)
     :precondition (and

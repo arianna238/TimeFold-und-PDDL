@@ -19,8 +19,8 @@
     (can-teach kiefer malerei)
     (can-teach kiefer tonformen)
   )
-  ; Ziel fuer Teil A:
-  ; Jeder Kurstyp soll mindestens einmal angeboten werden.
+  ; Ziel fuer Teil A
+  ; Jeder Kurstyp soll mindestens einmal angeboten werden
   (:goal (and
     (course-offered edv01)
     (course-offered edv02)

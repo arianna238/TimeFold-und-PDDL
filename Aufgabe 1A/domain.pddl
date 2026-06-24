@@ -1,5 +1,5 @@
 ; Aufgabe 1A - Domain
-; Ein LKW nimmt immer nur ein Paket mit.
+; Ein LKW nimmt immer nur ein Paket mit
 (define (domain sunshine-logistics)
   (:requirements :strips :typing)
   (:types
@@ -13,7 +13,7 @@
     ; Paket liegt im LKW
     (parcel-in ?p - parcel ?t - truck)
     ; LKW ist leer
-    ; Das verhindert, dass ein LKW alle Pakete auf einmal laedt.
+    ; Das verhindert, dass ein LKW alle Pakete gleichzeitig laedt
     (truck-empty ?t - truck)
     ; Verbindung zwischen zwei Orten
     (road ?from - location ?to - location)
@@ -22,7 +22,7 @@
     ; Fahrer darf LKW fahren
     (has-license ?d - driver)
   )
-  ; LKW fahren.
+
   ; Fahrer und LKW muessen am selben Ort sein.
   (:action drive
     :parameters (?t - truck ?d - driver ?from - location ?to - location)
@@ -39,8 +39,8 @@
       (driver-at ?d ?to)
     )
   )
-  ; Paket laden.
-  ; Der LKW muss dafuer leer sein.
+  ; Paket laden
+  ; Der LKW muss leer sein
   (:action load
     :parameters (?p - parcel ?t - truck ?l - location)
     :precondition (and
@@ -54,8 +54,8 @@
       (not (truck-empty ?t))
     )
   )
-  ; Paket ausladen.
-  ; Danach kann der LKW wieder ein neues Paket laden.
+  ; Paket ausladen
+  ; LKW kann wieder ein neues Paket laden
   (:action unload
     :parameters (?p - parcel ?t - truck ?l - location)
     :precondition (and

@@ -18,16 +18,16 @@
     (can-teach birke malerei)
     (can-teach kiefer malerei)
     (can-teach kiefer tonformen)
-    ; Wochenkapazitaeten wie in Teil B.
+    ; Wochenkapazitaeten wie in Teil B
     (= (capacity-left ahorn) 7)
     (= (capacity-left eiche) 5)
     (= (capacity-left birke) 4)
     (= (capacity-left kiefer) 5)
     (= (total-courses) 0)
     ; Verfuegbarkeit:
-    ; Ahorn und Eiche koennen vormittags und nachmittags.
-    ; Birke kann nur vormittags.
-    ; Kiefer kann nur nachmittags.
+    ; Ahorn und Eiche koennen vormittags und nachmittags
+    ; Birke kann nur vormittags
+    ; Kiefer kann nur nachmittags
     (available ahorn vormittag)
     (available ahorn nachmittag)
     (available eiche vormittag)
@@ -37,7 +37,7 @@
   )
   ; Ziel fuer Teil C:
   ; Jeder Kurstyp soll vorkommen. Trotz Teilzeit sollen wieder
-  ; alle 21 moeglichen Kurse geplant werden.
+  ; alle 21 moeglichen Kurse geplant werden
   (:goal (and
     (course-offered edv01)
     (course-offered edv02)
@@ -46,6 +46,6 @@
     (course-offered tonformen)
     (>= (total-courses) 21)
   ))
-  ; Falls der Planner Optimierung nutzt, bevorzugt er mehr Kurse.
+  ; Falls der Planner Optimierung nutzt, bevorzugt er mehr Kurse
   (:metric maximize (total-courses))
 )

@@ -28,7 +28,7 @@
   )
   ; Ziel fuer Teil B:
   ; Jeder Kurstyp soll vorkommen und es sollen alle 21 moeglichen
-  ; Wochenkapazitaeten genutzt werden.
+  ; Wochenkapazitaeten nutzen
   (:goal (and
     (course-offered edv01)
     (course-offered edv02)
@@ -37,6 +37,6 @@
     (course-offered tonformen)
     (>= (total-courses) 21)
   ))
-  ; Falls der Planner Optimierung nutzt, bevorzugt er mehr Kurse.
+  ; Falls der Planner Optimierung nutzt, bevorzugt er mehr Kurse
   (:metric maximize (total-courses))
 )

@@ -5,42 +5,42 @@
     teacher course day time room
   )
   (:predicates
-    ; Diese Lehrperson darf diesen Kurs unterrichten.
+    ; Diese Lehrperson darf diesen Kurs unterrichten
     (can-teach ?t - teacher ?c - course)
-    ; Raum ist in diesem Zeitfenster schon belegt.
+    ; Raum ist in dieser Zeit schon belegt
     (busy-room ?r - room ?d - day ?time - time)
-    ; Lehrperson ist in diesem Zeitfenster schon belegt.
+    ; Lehrperson ist in dieser Zeit belegt.
     (busy-teacher ?t - teacher ?d - day ?time - time)
-    ; Der Kurstyp wurde mindestens einmal eingeplant.
+    ; Der Kurstyp wurde mindestens einmal eingeplant
     (course-offered ?c - course)
-    ; Das ist der eigentliche Eintrag im Stundenplan.
+    ; Der eigentliche Eintrag im Stundenplan
     (scheduled ?c - course ?t - teacher ?r - room ?d - day ?time - time)
   )
   (:functions
-    ; So viele Kurse darf die Lehrperson in der Woche noch geben.
+    ; So viele Kurse darf die Lehrperson in der Woche geben
     (capacity-left ?t - teacher)
-    ; Zaehlt alle geplanten Kurse.
+    ; Zaehlt alle geplanten Kurse
     (total-courses)
   )
   (:action schedule-course
     :parameters (?t - teacher ?c - course ?r - room ?d - day ?time - time)
     :precondition (and
-      ; Die Lehrperson muss den Kurs koennen.
+      ; Die Lehrperson muss den Kurs koennen
       (can-teach ?t ?c)
-      ; Raum und Lehrperson duerfen in diesem Slot noch nicht belegt sein.
+      ; Raum und Lehrperson duerfen in diesem Slot noch nicht belegt sein
       (not (busy-room ?r ?d ?time))
       (not (busy-teacher ?t ?d ?time))
-      ; Die Lehrperson braucht noch freie Wochenkapazitaet.
+      ; Die Lehrperson braucht noch freie Wochenkapazitaet
       (> (capacity-left ?t) 0)
     )
     :effect (and
-      ; Der Kurs steht jetzt im Plan.
+      ; Der Kurs steht im Plan
       (scheduled ?c ?t ?r ?d ?time)
       (course-offered ?c)
-      ; Raum und Lehrperson sind danach fuer diesen Slot belegt.
+      ; Raum und Lehrperson sind danach fuer diesen Slot belegt
       (busy-room ?r ?d ?time)
       (busy-teacher ?t ?d ?time)
-      ; Eine Wochenstunde wird verbraucht.
+      ; Eine Wochenstunde wird verbraucht
       (decrease (capacity-left ?t) 1)
       (increase (total-courses) 1)
     )

@@ -1,0 +1,20 @@
+Aufgabe 1A - Dokumentation
+
+Für die Domain haben wir die Objekte location, parcel, truck und driver angelegt. 
+Ein LKW kann immer nur ein Paket gleichzeitig laden (truck-empty als Vorbedingung), 
+das entspricht der Vorgabe, dass keine Fahrten zu zwei Zielen kombiniert werden. 
+Es gibt drei Aktionen: drive (LKW + Fahrer bewegen sich zusammen über road-Verbindungen), 
+load und unload.
+
+Fischer haben wir absichtlich ohne has-license modelliert, da er laut Aufgabenstellung 
+keinen LKW-Führerschein hat und nur in der Lagerhalle Spandau arbeitet. 
+Er taucht im Plan also nicht als Fahrer auf, sondern bleibt theoretisch für 
+Lagertätigkeiten verfügbar (die aber in diesem einfachen Modell nicht extra abgebildet 
+werden).
+
+Die Ziele sind direkt an Lagerhallen gebunden (parcel-at parcel1 warehouse2 usw.), 
+nicht an Bezirke. Das ist eine Vereinfachung, 
+die wir in Teilaufgabe B auflösen. Der gefundene Plan liefert alle 8 Pakete korrekt aus, 
+wobei beide LKWs (truck1 und truck2) abwechselnd genutzt werden und zwischendurch immer 
+wieder zum Hauptlager zurückfahren müssen, weil sie jeweils nur ein Paket transportieren 
+können.

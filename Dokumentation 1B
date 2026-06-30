@@ -1,0 +1,19 @@
+Aufgabe 1B - Dokumentation
+
+Hier haben wir das Modell so erweitert, dass Aufträge sich nicht mehr auf Lagerhallen, 
+sondern auf Bezirke beziehen (order-start, order-target als district statt warehouse). 
+Dafür haben wir das neue Prädikat warehouse-in-district eingeführt, das jede Lagerhalle 
+einem Bezirk zuordnet. Die load- und unload-Aktionen haben wir entsprechend angepasst: 
+Es wird jetzt geprüft, ob das aktuelle Lager im richtigen Start- bzw. Zielbezirk liegt, 
+nicht ob es ein bestimmtes Lager ist.
+
+Zusätzlich haben wir die Prädikate undelivered/delivered eingeführt, um den Lieferstatus 
+jedes Pakets explizit zu tracken, das war in Teil A nicht nötig, weil dort die Position 
+direkt das Ziel war.
+
+Unterschied zur vorherigen Lösung: 
+Das Modell ist jetzt flexibler, weil z. B. warehouse5 genauso wie warehouse4 für Neukölln 
+genutzt werden kann (beide liegen im selben Bezirk). Im Plan sehen wir das auch, 
+einige Pakete für Neukölln werden über warehouse5 statt warehouse4 ausgeliefert, 
+was im Modell aus Teil A gar nicht möglich gewesen wäre. Damit bilden wir genau die 
+geforderte Dynamik der Lagerstruktur ab.

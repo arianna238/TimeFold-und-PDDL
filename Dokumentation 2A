@@ -1,0 +1,21 @@
+Aufgabe 2A - Dokumentation
+
+In Teilaufgabe A haben wir bewusst eine einfache Zielsetzung gewählt: Jeder Kurstyp soll
+mindestens einmal angeboten werden. Dadurch erzeugt der Plan nur fünf Kurse, obwohl durch 
+fünf Tage, zwei Zeitslots und vier Räume deutlich mehr Kurse möglich wären. Das ist in Teil 
+A aber noch akzeptabel, weil hier zuerst nur ein gültiger Grundstundenplan erzeugt werden 
+soll. Eine Optimierung der Anzahl der Kurse wird erst in Teilaufgabe B über eine Metrik 
+sinnvoll ergänzt.
+
+Zusätzlich haben wir die Regel modelliert, dass eine Lehrperson pro Tag höchstens zwei 
+Kurse unterrichten darf. Dafür verwenden wir die Zustände teacher-day-free, teacher-day-one 
+und teacher-day-full. So ist die Tagesbelastung der Lehrpersonen nicht nur ein Nebeneffekt 
+der zwei Zeitslots, sondern explizit im Modell enthalten.
+
+Außerdem wurde mit room-suitable-for festgelegt, welche Räume für welche Kurse geeignet 
+sind. Dadurch kann zum Beispiel ein EDV-Kurs nur in einem passenden Raum stattfinden. In 
+Teil A werden noch keine Teilnehmerzahlen oder Raumkapazitäten betrachtet; das wäre eine 
+mögliche Erweiterung für spätere Aufgabenteile.
+
+Die tabellarische Dokumentation zu dieser Aufgabe finden Sie im PDF‑Dokument 
+"Tabellarische_Dokumentation_Aufgabe_2A_und_2B".

@@ -1,0 +1,28 @@
+Aufgabe 2B - Dokumentation
+
+Wir haben das Modell um numerische Fluents erweitert (:numeric-fluents). 
+Neu ist die Funktion capacity-left pro Lehrperson, die bei jeder Kurszuteilung 
+um 1 sinkt, sowie total-courses, das die Gesamtzahl der eingeplanten Kurse zählt. 
+
+Die schedule-course-Aktion prüft jetzt zusätzlich, dass noch Kapazität übrig ist 
+(> (capacity-left ?t) 0).
+Die Kapazitäten haben wir direkt aus der Aufgabenstellung übernommen: 
+Ahorn 7, Eiche 5, Birke 4, Kiefer 5 – macht in Summe 21 mögliche Kurse pro Woche. 
+Da die Mitarbeiter laut Aufgabenstellung zufriedener sind, wenn möglichst viele 
+der möglichen Kurse angeboten werden, haben wir als Ziel total-courses >= 21 gesetzt 
+und zusätzlich (:metric maximize (total-courses)) ergänzt, damit ein optimierender 
+Planer die volle Auslastung anstrebt.
+
+Unterschied zu Teil A: Während in A nur 5 Kurse geplant wurden, nutzt der Plan in B 
+die komplette Wochenkapazität aller Lehrpersonen aus.
+
+Wir haben damit insgesamt 21 Kurse geplant (Ahorn 7, Eiche 5, Birke 4, Kiefer 5), 
+was genau den vorgegebenen Kapazitäten entspricht. Auffällig ist, dass dabei 
+mehrere Slots am selben Tag/derselben Zeit in verschiedenen Räumen gleichzeitig 
+belegt werden (z. B. Dienstag Vormittag in Raum01, Raum02 und Raum03 parallel) – das 
+ist im Modell erlaubt, weil die Vier-Räume-Beschränkung implizit dadurch eingehalten 
+wird, dass wir maximal 4 Räume zur Verfügung haben und busy-room das pro Raum separat 
+trackt.
+
+Die tabellarische Dokumentation zu dieser Aufgabe finden Sie im PDF‑Dokument 
+"Tabellarische_Dokumentation_Aufgabe_2A_und_2B".

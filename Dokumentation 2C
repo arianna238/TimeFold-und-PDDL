@@ -1,0 +1,21 @@
+Aufgabe 2C - Dokumentation
+
+Wir haben das Modell aus Teil B übernommen, wie in der Aufgabenstellung empfohlen, 
+und um das neue Prädikat available ?t ?time ergänzt. Die schedule-course-Aktion prüft 
+jetzt zusätzlich, ob die Lehrperson zur jeweiligen Tageszeit überhaupt verfügbar ist.
+
+In der Problemdatei haben wir die Verfügbarkeiten entsprechend gesetzt: 
+Ahorn und Eiche bleiben vollzeit verfügbar (vormittags und nachmittags), 
+Birke ist jetzt nur noch vormittags verfügbar und Kiefer nur noch nachmittags, 
+wie in der Aufgabenstellung beschrieben (Teilzeit).
+
+Das Ziel und die Metric haben wir unverändert aus Teil B übernommen 
+(total-courses >= 21, maximize total-courses), um zu prüfen, ob trotz der Einschränkung 
+weiterhin die volle Auslastung möglich ist.
+
+Der Plan zeigt, dass dies tatsächlich gelungen ist, alle 21 Kurse werden weiterhin 
+geplant, nur jetzt unter Einhaltung der Teilzeit-Vorgaben: Birke taucht ausschließlich 
+in Vormittagsslots auf, Kiefer ausschließlich in Nachmittagsslots. Das war für uns nicht 
+selbstverständlich, weil Birke und Kiefer durch die Einschränkung auf eine Tageshälfte 
+theoretisch in Konflikt mit Raumverfügbarkeiten geraten könnten, der Planer hat aber 
+trotzdem eine gültige Lösung gefunden, ohne dass Kapazität verloren geht. 

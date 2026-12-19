@@ -1,0 +1,28 @@
+Aufgabe 1C - Dokumentation
+
+Für Teilaufgabe C haben wir das Modell aus Teilaufgabe B übernommen und um numerische 
+Fluents erweitert (:numeric-fluents). Dadurch kann der Planer nicht nur einen gültigen 
+Lieferplan finden, sondern auch die gefahrenen Strecken und die Nutzung der LKWs 
+berücksichtigen.
+
+Neu eingeführt wurden die Funktionen mileage, distance, truck-cost und total-cost. 
+mileage beschreibt den Kilometerstand eines LKWs, distance die Entfernung zwischen 
+zwei Lagerhallen und total-cost die Kosten, die minimiert werden sollen. In der 
+Aktion drive wird bei jeder Fahrt der Kilometerstand des genutzten LKWs erhöht und 
+gleichzeitig total-cost um die jeweilige Distanz und die Zusatzkosten des LKWs erhöht.
+
+Um den neuen LKW truck3 stärker einzubinden, wurden unterschiedliche truck-cost-Werte 
+vergeben. truck1 hat wegen seines hohen Kilometerstands die höchsten Zusatzkosten, 
+truck2 liegt dazwischen und truck3 hat die niedrigsten Kosten. Dadurch bevorzugt 
+der Planer eher den neuen LKW.
+
+Zusätzlich haben wir das Prädikat assigned eingeführt, mit dem Pakete fest bestimmten 
+LKWs zugeordnet werden. Diese Einschränkung ist bewusst gewählt: Ohne sie würde der 
+Planer wahrscheinlich fast alle Pakete mit truck3 ausliefern, weil dieser am günstigsten 
+ist. Das wäre rechnerisch sinnvoll, aber organisatorisch etwas unrealistisch. Durch die 
+feste Zuordnung werden auch truck1 und truck2 weiterhin genutzt.
+
+Der resultierende Plan zeigt trotzdem, dass truck3 stärker eingesetzt wird als die 
+älteren LKWs, was wegen seines niedrigen Kilometerstands gewollt ist. So wird langfristig 
+eine Angleichung der Kilometerstände unterstützt, ohne dass die alten LKWs komplett 
+stillstehen.
